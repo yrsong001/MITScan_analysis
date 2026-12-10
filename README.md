@@ -2,7 +2,7 @@
 
 Code to reproduce the inflammatory bowel disease analyses in
 
-> Hao Y, Song Y, Kafri T, Zou F. *MITScan*: Score-Based Genome-Wide Association Analysis of the Microbiome and Host Transcriptome. *GENETICS* (in press).
+> Hao Y, Song Y, Kafri T, Zou F. *MITScan*: Score-Based Genome-Wide Association Analysis of the Microbiome and Host Transcriptome. *GENETICS* (in press). [Link to be added on publication.]
 
 The method is implemented in the R package [MITScan](https://github.com/yrsong001/MITScan).
 All results are regenerated from the public data of the Inflammatory Bowel Disease Multi'omics Database (IBDMDB, <https://ibdmdb.org/results>); no data or results are stored here.
