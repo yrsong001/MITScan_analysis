@@ -36,7 +36,7 @@ Run from the repository root.
 | 7 | `Rscript 07_supp_fig_S4_genome.R` | `figures/Supplementary_Figure_S4.pdf` | Supplementary Figure S4 |
 | S | `sh simulations/run_nb_vs_zinb.sh [cores]` | `figures/nb_compare_{type1,power}.pdf` | Supplementary Figures S1–S2 |
 
-Step 2 takes about 5–10 minutes per tissue on 6 cores. The permutations are seeded, so the results do not depend on the number of cores.
+Step 2 takes under 75 seconds per tissue on 64 cores. The permutations are seeded, so the results do not depend on the number of cores.
 
 ## Data processing (step 1)
 

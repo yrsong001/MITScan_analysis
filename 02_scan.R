@@ -5,7 +5,7 @@
 # Output: results/IBD_{tissue}_scores.csv.gz  full score matrix (genes x OTUs, last row .GC = mean permuted statistic)
 #         results/IBD_{tissue}_significant.csv  significant pairs (BH-adjusted p < 0.05)
 #         results/Supplementary_Table_S1.xlsx   both tissues
-# Usage : Rscript 02_scan.R [no_cores]     (about 5-10 min per tissue on 6 cores)
+# Usage : Rscript 02_scan.R [no_cores]     (under 75 seconds per tissue on 64 cores)
 suppressMessages({library(MITScan); library(data.table); library(dplyr); library(writexl)})
 args = commandArgs(trailingOnly=TRUE)
 no_cores = if (length(args) >= 1) as.integer(args[1]) else max(1, parallel::detectCores() - 2)
