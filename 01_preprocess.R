@@ -20,8 +20,8 @@ vars = c("External ID", "Participant ID", "biopsy_location", "week_num", "is_inf
 m16 = meta %>% filter(`External ID` %in% names(micro) & data_type == "biopsy_16S") %>% select(all_of(vars))
 mtx = meta %>% filter(`External ID` %in% names(tx) & data_type == "host_transcriptomics") %>% select(all_of(vars))
 pairs = inner_join(m16, mtx, by=vars[-1])     # External ID.x = 16S sample, External ID.y = RNA-seq sample
-# Earliest week per participant. Participant M2008 has two rectal RNA-seq samples in the same week;
-# MSM5LWKD is dropped. (All but one paired rectal biopsy is labelled inflamed.)
+# Earliest week per participant; rectum restricted to inflamed biopsies (all but one paired rectal biopsy).
+# Participant M2008 has two rectal RNA-seq samples in the same week; MSM5LWKD is dropped.
 meta_tis = list(
   Rectum = pairs %>% filter(biopsy_location == "Rectum" & is_inflamed == "Yes" & `External ID.y` != "MSM5LWKD") %>%
     arrange(`Participant ID`, week_num) %>% filter(!duplicated(`Participant ID`)),

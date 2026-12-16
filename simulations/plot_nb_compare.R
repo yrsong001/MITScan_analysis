@@ -1,4 +1,4 @@
-# Figures for the ZINB (MITScan) vs NB score-test comparison, laid out like paper Figs 1-2.
+# Supplementary Figures S1-S2: ZINB (MITScan) vs NB score tests.
 # Color = model (MITScan blue, NB orange); solid line/filled point = with genomic control,
 # dashed line/open point = without. Columns = zero-inflation probability; x = sample size.
 # Usage: Rscript plot_nb_compare.R <nbcmp_all.csv> <output prefix>

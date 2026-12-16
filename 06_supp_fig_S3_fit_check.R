@@ -41,7 +41,7 @@ for (tis in c("Rectum", "Ileum")) {
   sm$model = factor(sm$model, c("ZINB", "NB", "Poisson")); rq$model = factor(rq$model, levels(sm$model))
   fwrite(sm, sprintf("results/fit_check_null_%s.csv", tis))
 
-  # overall summaries printed for the report
+  # summaries printed to the console
   agg = do.call(rbind, lapply(split(sm, sm$model), function(d) data.frame(
     model=d$model[1], n_otu=nrow(d),
     median_var_ratio=median(d$var_fit/d$var_obs), within_2fold=mean(abs(log2(d$var_fit/d$var_obs)) < 1),
@@ -54,7 +54,7 @@ for (tis in c("Rectum", "Ileum")) {
     data.frame(model=d$model[1], theo=qnorm(ppoints(500)), samp=quantile(d$r, ppoints(500), na.rm=TRUE)))))
 }
 
-# One figure, rows = tissue, columns = A variance, B zeros, C residual QQ. ZINB drawn last (on top).
+# Rows = tissue; columns = (a) variance, (b) proportion of zeros, (c) residual QQ plot. ZINB is drawn last (on top).
 lv = c("Poisson", "NB", "ZINB"); cols = c(ZINB="#D62728", NB="#2CA02C", Poisson="#1F77B4")
 prep = function(d) {d$tissue = factor(d$tissue, c("Rectum", "Ileum")); d$model = factor(d$model, lv); d[order(d$model), ]}
 sm = prep(do.call(rbind, all_sm)); qq = prep(do.call(rbind, all_qq))
@@ -70,7 +70,7 @@ pC = ggplot(qq, aes(theo, samp, color=model)) + geom_abline(lty=2, color="grey40
   coord_cartesian(ylim=c(-4, 6)) + facet_grid(tissue ~ .) + th +
   labs(x="Standard normal quantile", y="Randomized quantile residual")
 g = (pA | pB | pC) + plot_layout(guides="collect") + plot_annotation(tag_levels="a") &
-  scale_color_manual(values=cols, breaks=c("ZINB", "NB", "Poisson"), guide=guide_legend(override.aes=list(size=3, alpha=1))) & theme(legend.position="bottom", plot.tag=element_text(size=14, face="bold"))   # lower-case panel letters (GENETICS)
+  scale_color_manual(values=cols, breaks=c("ZINB", "NB", "Poisson"), guide=guide_legend(override.aes=list(size=3, alpha=1))) & theme(legend.position="bottom", plot.tag=element_text(size=14, face="bold"))
 dir.create("figures", showWarnings=FALSE)
 for (ext in c("png", "pdf")) ggsave(paste0("figures/Supplementary_Figure_S3.", ext), g, width=11, height=7, dpi=300)
 cat("written figures/Supplementary_Figure_S3.pdf\n")

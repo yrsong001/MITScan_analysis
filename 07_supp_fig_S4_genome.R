@@ -5,8 +5,8 @@
 suppressMessages({library(ggplot2); library(dplyr); library(patchwork)})
 sig = read.csv("results/IBD_Rectum_significant.csv"); sig$tx = sig$X; sig$variable = sig$Y
 
-# gene -> chromosome start position: GENCODE v19 (GRCh37/hg19), the annotation the IBDMDB gene names come from
-pos = read.csv("data/processed/gene_pos_gencode_v19_hg19.csv")      # built from gencode.v19.annotation.gtf
+# gene start positions (GENCODE v19, hg19) from 04_gene_positions.R
+pos = read.csv("data/processed/gene_pos_gencode_v19_hg19.csv")
 pos = pos[pos$chr %in% c(1:22, "X", "Y") & pos$gene %in% sig$tx, ]
 names(pos) = c("SYMBOL", "Chromosome", "start")
 chr_levels = c(1:22, "X", "Y")

@@ -14,9 +14,9 @@ gs = lapply(panels, function(p) {
   d = data.frame(x0 = tx[p[1], ], y0 = micro[p[2], ], c0 = cvrt$diagnosis, s0 = cvrt$sex)
   ggplot(d) + geom_point(aes(x=x0, y=y0, color=c0, shape=s0)) + labs(color="Diagnosis", shape="Sex") +
     xlab(p[1]) + ylab(p[3]) + theme_light() +
-    theme(plot.margin=margin(18, 6, 6, 6)) })   # top margin keeps the panel letter clear of the axis title
+    theme(plot.margin=margin(18, 6, 6, 6)) })
 g = ggarrange(plotlist=gs, ncol=2, nrow=2, common.legend=TRUE, legend="bottom",
-              labels=c("a","b","c","d"), font.label=list(size=14, face="bold"))   # lower-case panel letters (GENETICS)
+              labels=c("a","b","c","d"), font.label=list(size=14, face="bold"))
 dir.create("figures", showWarnings=FALSE)
 for (ext in c("png", "pdf")) ggsave(paste0("figures/Figure3_micro_rectum.", ext), g, width=8, height=7, dpi=300)
 cat("written figures/Figure3_micro_rectum.pdf\n")
