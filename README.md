@@ -36,7 +36,8 @@ Run from the repository root.
 | 5 | `Rscript 05_figure3.R` | `figures/Figure3_micro_rectum.pdf` | Figure 3 |
 | 6 | `Rscript 06_supp_fig_S3_fit_check.R` | `figures/Supplementary_Figure_S3.pdf` | Supplementary Figure S3 |
 | 7 | `Rscript 07_supp_fig_S4_genome.R` | `figures/Supplementary_Figure_S4.pdf` | Supplementary Figure S4 |
-| S | `sh simulations/run_nb_vs_zinb.sh [cores]` | `figures/nb_compare_{type1,power}.pdf` | Supplementary Figures S1–S2 |
+| S1 | `sh simulations/run_fig12.sh [cores]` | `figures/Figure1_type1_time.pdf`, `figures/Figure2_power.pdf` | Figures 1–2 |
+| S2 | `sh simulations/run_nb_vs_zinb.sh [cores]` | `figures/nb_compare_{type1,power}.pdf` | Supplementary Figures S1–S2 |
 
 Step 2 takes under 75 seconds per tissue on 64 cores. The permutations are seeded, so the results do not depend on the number of cores.
 
@@ -50,6 +51,12 @@ Step 2 takes under 75 seconds per tissue on 64 cores. The permutations are seede
 ## Association scan (step 2)
 
 `MITScan_ZINB()` with age at consent, sex and diagnosis as count-component covariates, 20 permutations and `r0 = 0.95`; `MITScan_pvalue()` for genomic control and Benjamini–Hochberg adjustment over all tested pairs. OTUs with no zeros, or with zeros in 80% or more of samples, are not analyzed.
+
+## Simulations (steps S1–S2)
+
+- Figure 1: 100 OTUs and 100,000 null genes per setting. MITScan is run with 0, 5, 10 and 20 permutations. Wald and likelihood ratio tests are fitted on the first 1,000 genes of every OTU (100,000 pairs per setting), and their time is scaled to 100,000 genes. Times are single-core minutes.
+- Figure 2: 500 signal pairs and 1,000 genes per setting; MITScan uses 20 permutations.
+- Step S1 takes about 7 hours on 6 cores, step S2 about 1–2 hours on 4 cores.
 
 ## License
 
